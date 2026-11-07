@@ -33,7 +33,7 @@ This template runs Dittofeed's **lite** bundle — API, dashboard, and worker in
 | dittofeed | API + dashboard + worker (`dittofeed-lite`) |
 | postgres | App data + Temporal's persistence |
 | clickhouse | User events, segment computation; volume at `/var/lib/clickhouse` |
-| temporal | Journey/workflow engine (`auto-setup`, dynamicconfig baked in) |
+| temporal | Journey/workflow engine (Temporal 1.29 `auto-setup`, dynamicconfig baked in) |
 
 After deploy:
 
@@ -45,6 +45,7 @@ Notes:
 
 - `BOOTSTRAP=true` re-checks the workspace on every boot; it's idempotent. You can set it to `false` after the first successful deploy for slightly faster restarts (the login page reminds you).
 - `SESSION_COOKIE_SECURE=true` is set by default — correct behind Railway's HTTPS edge. Set it to `false` only if you ever serve Dittofeed over plain HTTP.
+- **Upgrading from Temporal 1.22** (deploys made before November 2026): the Temporal service migrates itself on its first 1.29 boot. Temporal 1.24 dropped the "standard visibility" store this template used to run, so the old `temporal_visibility` database is renamed to `temporal_visibility_v122` and a new one is created; running journeys keep running, since their state lives in the `temporal` database, which is upgraded in place. A copy of that database is kept as `temporal_v122` as a rollback point. Drop both `_v122` databases once journeys look right.
 - ClickHouse is the memory-hungry piece — give it ~2 GB for comfortable segment computation.
 - The dashboard's API base is derived from the Railway domain automatically; set `DASHBOARD_API_BASE` yourself if you attach a custom domain.
 

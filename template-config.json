@@ -252,8 +252,8 @@
       },
       "variables": {
         "DB": {
-          "defaultValue": "postgresql",
-          "description": "Temporal persistence driver - leave as is",
+          "defaultValue": "postgres12",
+          "description": "Temporal persistence driver - leave as is (older deploys' postgresql is mapped to it)",
           "isOptional": false
         },
         "DB_PORT": {
