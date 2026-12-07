@@ -3,7 +3,7 @@
 # of 10 x 1 GB files, and ClickHouse's own telemetry tables (trace_log,
 # metric_log, ...) are off — their constant writes and merges kept idle
 # memory climbing.
-FROM clickhouse/clickhouse-server:24.12.6.70-alpine
+FROM clickhouse/clickhouse-server:26.3.77.6-alpine
 
 COPY railway.xml /etc/clickhouse-server/config.d/railway.xml
 
